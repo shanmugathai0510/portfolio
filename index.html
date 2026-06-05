@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Shanmugathai M - Full Stack Developer Portfolio | Java, Node.js, React, MongoDB"/>
+<title>Shanmugathai M — Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-inner">
+    <svg class="loader-ring" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" fill="none" stroke="url(#lg)" stroke-width="4" stroke-dasharray="251" stroke-dashoffset="251" stroke-linecap="round"/>
+      <defs>
+        <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00f5d4"/>
+          <stop offset="100%" stop-color="#7b5ea7"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="loader-name">SM</span>
+  </div>
+</div>
+
+<!-- CANVAS BACKGROUND -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-follower"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">SM<span class="dot">.</span></div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#internship">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button id="theme-toggle" aria-label="Toggle theme">
+      <span class="sun">☀</span><span class="moon">◑</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <ul>
+    <li><a href="#hero" onclick="closeMobile()">Home</a></li>
+    <li><a href="#about" onclick="closeMobile()">About</a></li>
+    <li><a href="#skills" onclick="closeMobile()">Skills</a></li>
+    <li><a href="#education" onclick="closeMobile()">Education</a></li>
+    <li><a href="#internship" onclick="closeMobile()">Experience</a></li>
+    <li><a href="#projects" onclick="closeMobile()">Projects</a></li>
+    <li><a href="#achievements" onclick="closeMobile()">Achievements</a></li>
+    <li><a href="#contact" onclick="closeMobile()">Contact</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="avatar-wrap" data-tilt>
+      <div class="avatar-ring"></div>
+      <div class="avatar-ring ring2"></div>
+      <div class="avatar-img">
+        <img src="profile.png" alt="Profile Image" class="profile-photo rounded-circle mb-3 img-fluid" width="150"/>
+      </div>
+    </div>
+    <div class="badge-row">
+      <span class="badge">🟢 Open to Work</span>
+    </div>
+    <h1 class="hero-name reveal-up">SHANMUGATHAI M</h1>
+    <div class="typing-wrap reveal-up">
+      <span class="typing-prefix">I'm a </span>
+      <span id="typed"></span><span class="cursor-blink">|</span>
+    </div>
+    <p class="hero-sub reveal-up">Building elegant, scalable web applications that solve real-world problems.</p>
+    <div class="hero-btns reveal-up">
+      <a href="#contact" class="btn-primary">Contact Me</a>
+      <a href="resume.pdf" class="btn-outline" id="resume-btn" download="Shanmugathai_M_Resume.pdf">Download Resume ↓</a>
+    </div>
+    <div class="social-row reveal-up">
+      <a href="https://github.com/shanmugathai0510" target="_blank" aria-label="GitHub" class="social-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+      <a href="https://linkedin.com/in/shanmugathai-manimurugan-429433300" target="_blank" aria-label="LinkedIn" class="social-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="mailto:yathra0510@gmail.com" aria-label="Email" class="social-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">About</span>
+      <h2>Who I Am</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card reveal-left glass">
+        <div class="about-avatar">
+          <svg viewBox="0 0 120 120" width="100" height="100">
+            <circle cx="60" cy="40" r="28" fill="#a78bfa" opacity="0.8"/>
+            <ellipse cx="60" cy="100" rx="40" ry="28" fill="#7b5ea7" opacity="0.7"/>
+            <text x="60" y="50" text-anchor="middle" font-size="20" font-family="Syne" fill="white" font-weight="700">SM</text>
+          </svg>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-item"><span class="stat-num" data-target="8">0</span><span class="stat-label">+ Technologies</span></div>
+          <div class="stat-item"><span class="stat-num" data-target="3">0</span><span class="stat-label">Projects Built</span></div>
+          <div class="stat-item"><span class="stat-num" data-target="2">0</span><span class="stat-label">Internships</span></div>
+          <div class="stat-item"><span class="stat-num" data-target="4">0</span><span class="stat-label">Certificates</span></div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <p class="about-desc">Aspiring Full Stack Developer with knowledge of HTML, CSS, JavaScript, Python, Java, MySQL, MongoDB, Node.js, and Express.js. Passionate about building responsive and user-friendly web applications, learning modern technologies, and solving real-world problems through software development.</p>
+        <div class="about-facts">
+          <div class="fact"><span class="fact-icon">🎓</span><span>B.E Computer Science — KCET (2023–2027)</span></div>
+          <div class="fact"><span class="fact-icon">📍</span><span>Tamil Nadu, India</span></div>
+          <div class="fact"><span class="fact-icon">💼</span><span>Open for Internships &amp; Full-time Roles</span></div>
+          <div class="fact"><span class="fact-icon">🏆</span><span>NIRAL Thiruvizha 2026 — Top 500 Teams</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section alt-bg">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">02 — Skills</span>
+      <h2>Tech Stack</h2>
+    </div>
+    <div class="skills-categories">
+
+      <div class="skill-category reveal">
+        <h3 class="cat-title">Frontend</h3>
+        <div class="skill-cards">
+          <div class="skill-card" data-level="85">
+            <div class="skill-icon html">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+            </div>
+            <span>HTML5</span>
+            <div class="skill-bar"><div class="skill-fill" data-w="85"></div></div>
+          </div>
+          <div class="skill-card" data-level="80">
+            <div class="skill-icon css">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+            </div>
+            <span>CSS3</span>
+            <div class="skill-bar"><div class="skill-fill" data-w="80"></div></div>
+          </div>
+          <div class="skill-card" data-level="75">
+            <div class="skill-icon js">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+            </div>
+            <span>JavaScript</span>
+            <div class="skill-bar"><div class="skill-fill" data-w="75"></div></div>
+          </div>
+          <div class="skill-card" data-level="70">
+            <div class="skill-icon uiux">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma">
+            </div>
+            <span>Figma</span>
+            <div class="skill-bar"><div class="skill-fill" data-w="70"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <h3 class="cat-title">Backend</h3>
+        <div class="skill-cards">
+          <div class="skill-card" data-level="72">
+            <div class="skill-icon node">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js">
+            </div>
+            <span>Node.js</span>
+            <div class="skill-bar"><div class="skill-fill" data-w="72"></div></div>
+          </div>
+          <div class="skill-card" data-level="68">
+            <div class="skill-icon express">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express.js">
+            </div>
+            <span>Express.js</span>
+            <div class="skill-bar"><div class="skill-fill" data-w="68"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <h3 class="cat-title">Languages</h3>
+        <div class="skill-cards">
+          <div class="skill-card" data-level="80">
+            <div class="skill-icon java">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
+            </div>
+            <span>Java</span>
+            <div class="skill-bar"><div class="skill-fill" data-w="80"></div></div>
+          </div>
+          <div class="skill-card" data-level="75">
+            <div class="skill-icon python">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+            </div>
+            <span>Python</span>
+            <div class="skill-bar"><div class="skill-fill" data-w="75"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <h3 class="cat-title">Databases</h3>
+        <div class="skill-cards">
+          <div class="skill-card" data-level="73">
+            <div class="skill-icon mysql">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">
+            </div>
+            <span>MySQL</span>
+            <div class="skill-bar"><div class="skill-fill" data-w="73"></div></div>
+          </div>
+          <div class="skill-card" data-level="65">
+            <div class="skill-icon mongo">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB">
+            </div>
+            <span>MongoDB</span>
+            <div class="skill-bar"><div class="skill-fill" data-w="65"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION TIMELINE -->
+<section id="education" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">03 — Education</span>
+      <h2>Academic Journey</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal-left">
+        <div class="tl-dot">
+          <span>🎓</span>
+        </div>
+        <div class="tl-card glass">
+          <span class="tl-year">2023 – 2027</span>
+          <h3>B.E Computer Science &amp; Engineering</h3>
+          <p class="tl-institution">Kamaraj College of Engineering and Technology</p>
+          <div class="tl-badge">CGPA: 8.3</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal-right">
+        <div class="tl-dot">
+          <span>📚</span>
+        </div>
+        <div class="tl-card glass">
+          <span class="tl-year">2022 – 2023</span>
+          <h3>Higher Secondary Education (Class XII)</h3>
+          <p class="tl-institution">Kammavar Girls Higher Secondary School</p>
+          <div class="tl-badge">81%</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal-left">
+        <div class="tl-dot">
+          <span>🏫</span>
+        </div>
+        <div class="tl-card glass">
+          <span class="tl-year">2020 – 2021</span>
+          <h3>Secondary Education (Class X)</h3>
+          <p class="tl-institution">Government High School</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERNSHIP -->
+<section id="internship" class="section alt-bg">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">04 — Experience</span>
+      <h2>Internships</h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card glass reveal-left">
+        <div class="exp-header">
+          <div class="exp-logo uiux-logo">UI/UX</div>
+          <div>
+            <h3>UI/UX Design Intern</h3>
+            <span class="exp-company">GetIn Technology</span>
+          </div>
+          <span class="exp-duration">15 Days</span>
+        </div>
+        <p>Learned UI/UX design fundamentals and applied them to create web pages for a Hospital Management System project. Gained hands-on experience in user-centred design principles and prototyping workflows.</p>
+        <div class="exp-tags">
+          <span>Figma</span><span>UI Design</span><span>UX Research</span><span>Prototyping</span>
+        </div>
+      </div>
+      <div class="exp-card glass reveal-right">
+        <div class="exp-header">
+          <div class="exp-logo web-logo">WD</div>
+          <div>
+            <h3>Web Development Intern</h3>
+            <span class="exp-company">Cognifyz Technologies</span>
+          </div>
+        </div>
+        <p>Acquired foundational knowledge in HTML5, CSS3, JavaScript, responsive web design, and modern web development practices. Developed multiple front-end projects during the internship.</p>
+        <div class="exp-tags">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">05 — Projects</span>
+      <h2>What I've Built</h2>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card glass reveal">
+        <div class="project-number">01</div>
+        <div class="project-glow"></div>
+        <h3>AI-Based Fake Account Detection System</h3>
+        <p>Developed a user verification and fake account detection system using modern web technologies. Implements behavioral analysis and pattern recognition to identify fake profiles.</p>
+        <div class="tech-stack">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>MySQL</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/shanmugathai0510" target="_blank" class="proj-link">View Code →</a>
+        </div>
+        <div class="project-tag">🏆 NIRAL Thiruvizha Top 500</div>
+      </div>
+
+      <div class="project-card glass reveal">
+        <div class="project-number">02</div>
+        <div class="project-glow glow2"></div>
+        <h3>Real-Time Collaborative Text Editor</h3>
+        <p>Built a real-time collaborative text editor supporting 50+ concurrent users with sub-50ms latency. Features live cursors, conflict resolution, and room-based collaboration.</p>
+        <div class="tech-stack">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>Socket.io</span><span>MongoDB</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/shanmugathai0510" target="_blank" class="proj-link">View Code →</a>
+        </div>
+        <div class="project-stat">50+ concurrent users · &lt;50ms latency</div>
+      </div>
+
+      <div class="project-card glass reveal">
+        <div class="project-number">03</div>
+        <div class="project-glow"></div>
+        <h3>Multi Transport Management System (UI/UX Design)</h3>
+        <p>Designed a complete Multi Transport Management System in Figma, focusing on user-centered design, route management, ticket booking experience, accessibility, and intuitive navigation. Created wireframes, high-fidelity UI screens, and interactive prototypes to improve user experience across multiple transportation services.</p>
+        <div class="tech-stack">
+          <span>Figma</span><span>Wireframing</span><span>Prototyping</span><span>User Flow Design</span>
+        </div>
+        <div class="project-links">
+          <a href="https://figma.com/design/03f2MrC7AoVZPnfWE4y4Wj/Untitled?t=lkTyHksj0tn4QJG1-0" target="_blank" class="proj-link">View Design →</a>
+        </div>
+        <div class="project-stat">User-Centered · Accessibility Focus</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="section alt-bg">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">06 — Achievements</span>
+      <h2>Milestones</h2>
+    </div>
+    <div class="achieve-grid">
+      <div class="achieve-card glass reveal">
+        <div class="achieve-icon">🥈</div>
+        <div class="achieve-content">
+          <h3>Second Prize — Fluid Hackathon</h3>
+          <p>Won Second Prize at Fluid Hackathon held at KPR Institute of Engineering and Technology, Coimbatore.</p>
+        </div>
+      </div>
+      <div class="achieve-card glass reveal">
+        <div class="achieve-icon">📄</div>
+        <div class="achieve-content">
+          <h3>Research Paper — ICSEM 2025</h3>
+          <p>Presented "Smart Image-Based Detection and Reporting of Unclean Public Spaces using CNN" at ICSEM International Conference.</p>
+        </div>
+      </div>
+      <div class="achieve-card glass reveal">
+        <div class="achieve-icon">🏅</div>
+        <div class="achieve-content">
+          <h3>NIRAL Thiruvizha 2026 — Top 500</h3>
+          <p>Top 500 Team Selection for AI-Based Fake Account Detection Website in the prestigious NIRAL Thiruvizha 2026 competition.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CERTIFICATES -->
+    <div class="section-header reveal" style="margin-top:4rem">
+      <span class="section-tag">07 — Certifications</span>
+      <h2>Certificates</h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card glass reveal">
+        <div class="cert-badge elite">ELITE</div>
+        <div class="cert-org">NPTEL</div>
+        <h4>Python Programming</h4>
+        <span class="cert-type">Elite Certification</span>
+      </div>
+      <div class="cert-card glass reveal">
+        <div class="cert-badge">CERT</div>
+        <div class="cert-org">NPTEL</div>
+        <h4>Database Management Systems</h4>
+        <span class="cert-type">Course Completion</span>
+      </div>
+      <div class="cert-card glass reveal">
+        <div class="cert-badge infosys">INF</div>
+        <div class="cert-org">Infosys</div>
+        <h4>Machine Learning Foundations</h4>
+        <span class="cert-type">Professional Certification</span>
+      </div>
+      <div class="cert-card glass reveal">
+        <div class="cert-badge uiux">UIUX</div>
+        <div class="cert-org">NOVITECH</div>
+        <h4>30-Day UI/UX Design Masterclass</h4>
+        <span class="cert-type">Masterclass Completion</span>
+        <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 0.8rem; line-height: 1.5;">Gained practical knowledge in Wireframing, Prototyping, User Interface Design, User Experience Design, and Figma Design Workflow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">08 — Contact</span>
+      <h2>Let's Connect</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <p class="contact-lead">Open to internship opportunities, full-time roles, and interesting collaborations. Feel free to reach out!</p>
+        <div class="contact-items">
+          <a href="mailto:yathra0510@gmail.com" class="contact-item glass">
+            <span class="ci-icon">📧</span>
+            <div><span class="ci-label">Email</span><span class="ci-val">yathra0510@gmail.com</span></div>
+          </a>
+          <a href="tel:7806964603" class="contact-item glass">
+            <span class="ci-icon">📞</span>
+            <div><span class="ci-label">Phone</span><span class="ci-val">+91 7806964603</span></div>
+          </a>
+          <a href="https://linkedin.com/in/shanmugathai-manimurugan-429433300" target="_blank" class="contact-item glass">
+            <span class="ci-icon">💼</span>
+            <div><span class="ci-label">LinkedIn</span><span class="ci-val">shanmugathai-manimurugan</span></div>
+          </a>
+          <a href="https://github.com/shanmugathai0510" target="_blank" class="contact-item glass">
+            <span class="ci-icon">⌨️</span>
+            <div><span class="ci-label">GitHub</span><span class="ci-val">shanmugathai0510</span></div>
+          </a>
+        </div>
+      </div>
+      <form class="contact-form glass reveal-right" id="contact-form">
+        <div class="form-group">
+          <input type="text" id="name" placeholder="Your Name" required/>
+          <label for="name">Your Name</label>
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" placeholder="Your Email" required/>
+          <label for="email">Your Email</label>
+        </div>
+        <div class="form-group">
+          <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+          <label for="message">Your Message</label>
+        </div>
+        <button type="submit" class="btn-primary full-w">Send Message ✉</button>
+        <div id="form-success" class="form-success" style="display:none">✅ Message sent! I'll get back to you soon.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">SM<span class="dot">.</span></span>
+    <p>Designed &amp; Built by <strong>Shanmugathai M</strong> · 2026</p>
+    <div class="footer-socials">
+      <a href="https://github.com/shanmugathai0510" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/shanmugathai-manimurugan-429433300" target="_blank">LinkedIn</a>
+      <a href="mailto:yathra0510@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-top" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
